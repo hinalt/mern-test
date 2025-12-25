@@ -14,9 +14,16 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
 
+app.use('/api', router);
+
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    const mongoURI = process.env.MONGO_URI; 
+    if(!mongoURI){
+      throw new Error('MONGO_URI is not defined');
+    }
+    await mongoose.connect(mongoURI);
+    console.log(`App is connected to the database on ${mongoURI}`);
     console.log(`App is connected to the database.`);
   } catch (error) {
     console.error(`Error connecting to DB: ${error.message}`);

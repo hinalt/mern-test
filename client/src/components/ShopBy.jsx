@@ -2,12 +2,24 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import HorSlider from "./HorSlider";
 
-const ShopBy = ({ filter, title }) => {
+const ShopBy = ({ topBrandProducts, title, filter }) => {
   const [products, setProducts] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const data = [
+    { id:1, src: "/GenInfo/adidas.jpg", name: "Adidas", to: "/search/adidas", sellPrice: 100, mrp: 150, discount: 30 },
+    { id:2, src: "/GenInfo/nike.png", name: "Nike", to: "/search/nike", sellPrice: 100, mrp: 150, discount: 30 },
+    { id:3, src: "/GenInfo/skechers.jpg", name: "Skechers", to: "/search/skechers", sellPrice: 100, mrp: 150, discount: 30 },
+    { id:4, src: "/GenInfo/puma.jpg", name: "Puma", to: "/search/puma", sellPrice: 100, mrp: 150, discount: 30 },
+  ];
 
   useEffect(() => {
+    // if(data){
+    //   setProducts(data);
+    //   setLoading(false);
+    //   return;
+    // }
+
     let isMounted = true;
     const fetchData = async () => {
       try {
@@ -15,7 +27,11 @@ const ShopBy = ({ filter, title }) => {
           `${import.meta.env.VITE_BASE_URL}/api/filter/${filter}`
         );
         if (isMounted) {
-          setProducts(res.data);
+          if(res.data){
+            setProducts(res.data);
+          } else {
+            setProducts(data);
+          }
           setLoading(false);
         }
       } catch (err) {

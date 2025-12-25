@@ -13,7 +13,7 @@ const HorSlider = ({ product, home }) => {
     return (
         // Link to the product details page
         <div>
-            <div className="xs:m-2 xs:text-xs md:text-sm xs:w-[180px] xs:h-[250px] md:w-[250px] md:h-[300px] flex justify-between flex-col border-1 hover:border-black p-2 relative">
+            <div className="xs:m-2 xs:text-xs md:text-sm xs:w-[180px] xs:h-[300px] md:w-[250px] md:h-[500px] flex justify-between flex-col border-1 hover:border-black p-2 relative">
                 {/* Wishlist button and Best Seller badge */}
                 <div>
                     {/* Button to toggle wishlist status */}
@@ -38,7 +38,7 @@ const HorSlider = ({ product, home }) => {
                 {/* Product image */}
                 <div className="xs:h-2/3 sm:h-1/2 md:h-2/3 md:w-5/6 xs:text-sm md:text-base flex items-center ">
                     <Link to={`/product-details/${product._id}`}>
-                        <img src={img} alt={title} />
+                        <img src={product.src || img} alt={title} />
                     </Link>
                 </div>
 
@@ -57,16 +57,16 @@ const HorSlider = ({ product, home }) => {
                                     : "Unisex"}{" "}
                         Shoes
                     </p>
-                    <p>{brand}</p>
+                    <p>{product.name}</p>
                 </div>
 
                 {/* Product price, MRP, and discount */}
                 <div className=" h-1/6 flex justify-start items-center xs:gap-1 md:gap-2 pb-2 xs:text-xs ">
                     <p className="font-extrabold xs:text-base md:text-lg">
-                        {`\u20B9 ${new Intl.NumberFormat("en-IN").format(sellPrice)}`}
+                        {`\u20B9 ${new Intl.NumberFormat("en-IN").format(product.sellPrice)}`}
                     </p>
-                    <p className="line-through text-gray-400 md:text-xs">{mrp}</p>
-                    <p className="text-red-500 md:text-sm">{discount}% off</p>
+                    <p className="line-through text-gray-400 md:text-xs">{product.mrp}</p>
+                    <p className="text-red-500 md:text-sm">{product.discount}% off</p>
                 </div>
             </div>
         </div>
